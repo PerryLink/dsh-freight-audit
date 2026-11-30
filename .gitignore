@@ -4,3 +4,4 @@ pack.json
 *.tgz
 .env
 *.pem
+.tmp/
