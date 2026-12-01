@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-freight-audit-hero-zh-dark.webp">
-  <img src="docs/assets/dsh-freight-audit-hero-zh-light.webp" width="100%" alt="dsh-freight-audit 配图：左列是标题与两行价值句；右侧把 SHP-0004 一票摊开——账单 4900 分 − 应计 4883 分 = 差额 +17 分，下方是 12 票差额分布（多收 4 · 零差 2 · 少收 6），合计多收 +100 / 少收 −827 / 净额 −727 分，10 票进争议 CSV、12 行进 xlsx 底稿">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-freight-audit/main/docs/assets/dsh-freight-audit-hero-zh-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-freight-audit/main/docs/assets/dsh-freight-audit-hero-zh-light.webp" width="100%" alt="dsh-freight-audit 配图：左列是标题与两行价值句；右侧把 SHP-0004 一票摊开——账单 4900 分 − 应计 4883 分 = 差额 +17 分，下方是 12 票差额分布（多收 4 · 零差 2 · 少收 6），合计多收 +100 / 少收 −827 / 净额 −727 分，10 票进争议 CSV、12 行进 xlsx 底稿">
 </picture>
 
 # dsh-freight-audit
@@ -43,8 +43,8 @@ dsh plugin --profile <profile> add dsh-freight-audit
 - **不适合**：没有重量或金额的手工记录；直连 TMS / 承运商门户（本包不连外部系统）；替代正式索赔或法律程序。
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-freight-audit-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-freight-audit-flow-v5-light.svg" width="100%" alt="dsh-freight-audit 结构：账单 CSV 与费率卡 JSON 进入逐票对账台——每票按 round((base + per_kg × kg) × (1 + fuel%)) 算应计，差额以分记并沿零轴分流，左少收、右多收；12 票写入本地 bills 表，汇总为多收 +100 / 少收 −827 / 净额 −727 分；两个 R1 写入闸门导出争议 CSV（10 票）与 xlsx 底稿（12 行），右下只读侧轨是 zone_lookup / ratecard_validate / accessorial_check">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-freight-audit/main/docs/assets/dsh-freight-audit-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-freight-audit/main/docs/assets/dsh-freight-audit-flow-v5-light.svg" width="100%" alt="dsh-freight-audit 结构：账单 CSV 与费率卡 JSON 进入逐票对账台——每票按 round((base + per_kg × kg) × (1 + fuel%)) 算应计，差额以分记并沿零轴分流，左少收、右多收；12 票写入本地 bills 表，汇总为多收 +100 / 少收 −827 / 净额 −727 分；两个 R1 写入闸门导出争议 CSV（10 票）与 xlsx 底稿（12 行），右下只读侧轨是 zone_lookup / ratecard_validate / accessorial_check">
 </picture>
 
 ## 三步上手
@@ -147,11 +147,11 @@ node samples/quickstart/run.mjs --json   # 规范化结果（金标来源）
 node samples/quickstart/run.mjs --check  # 与金标比对，结尾 quickstart ok
 ```
 
-![dsh-freight-audit quickstart 真实运行输出](docs/assets/quickstart.png)
+![dsh-freight-audit quickstart 真实运行输出](https://raw.githubusercontent.com/PerryLink/dsh-freight-audit/main/docs/assets/quickstart.png)
 
 *截图是 `node samples/quickstart/run.mjs --check` 的真实终端输出；命令与输出哈希见 `screenshots.json`（2026-11-02 真实运行），金标为 `samples/quickstart/expected/result.json`。*
 
-![dsh-freight-audit quickstart 真实运行输出](docs/assets/dsh-freight-audit-demo.gif)
+![dsh-freight-audit quickstart 真实运行输出](https://raw.githubusercontent.com/PerryLink/dsh-freight-audit/main/docs/assets/dsh-freight-audit-demo.gif)
 
 *同一段真实运行的动图版本。*
 

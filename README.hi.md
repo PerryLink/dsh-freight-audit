@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-freight-audit-hero-en-dark.webp">
-  <img src="docs/assets/dsh-freight-audit-hero-en-light.webp" width="100%" alt="dsh-freight-audit चित्र: बाईं ओर शीर्षक और दो मूल्य-पंक्तियाँ; दाईं ओर एक शिपमेंट ऑडिट टेप के रूप में — billed 4900 − expected 4883 = अंतर +17 सेंट — और नीचे 12 बिलों का अंतर वितरण (अधिक 4, शून्य 2, कम 6), कुल +100 / −827 / नेट −727 सेंट; 10 पंक्तियाँ विवाद CSV में और 12 पंक्तियाँ xlsx वर्कपेपर में">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-freight-audit/main/docs/assets/dsh-freight-audit-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-freight-audit/main/docs/assets/dsh-freight-audit-hero-en-light.webp" width="100%" alt="dsh-freight-audit चित्र: बाईं ओर शीर्षक और दो मूल्य-पंक्तियाँ; दाईं ओर एक शिपमेंट ऑडिट टेप के रूप में — billed 4900 − expected 4883 = अंतर +17 सेंट — और नीचे 12 बिलों का अंतर वितरण (अधिक 4, शून्य 2, कम 6), कुल +100 / −827 / नेट −727 सेंट; 10 पंक्तियाँ विवाद CSV में और 12 पंक्तियाँ xlsx वर्कपेपर में">
 </picture>
 
 # dsh-freight-audit
@@ -43,8 +43,8 @@ dsh plugin --profile <profile> add dsh-freight-audit
 - **किसके लिए नहीं**: बिना वज़न या राशि वाले हाथ के रिकॉर्ड; सीधा TMS / कैरियर पोर्टल इंटीग्रेशन (यह पैकेज किसी बाहरी सिस्टम से नहीं जुड़ता); औपचारिक दावे या कानूनी प्रक्रिया की जगह लेना।
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-freight-audit-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-freight-audit-flow-v5-light.svg" width="100%" alt="dsh-freight-audit संरचना: बिल CSV और रेटकार्ड JSON प्रति-शिपमेंट बही में जाते हैं — हर पंक्ति अपेक्षित लागत round((base + per_kg × kg) × (1 + fuel%)) से निकालती है, अंतर सेंट में दर्ज करती है और शून्य अक्ष के दोनों ओर बँटती है, बाएँ कम वसूली और दाएँ अधिक वसूली; 12 पंक्तियाँ स्थानीय bills तालिका में लिखी जाती हैं और +100 / −827 / नेट −727 सेंट में जुड़ती हैं; दो R1 राइट गेट विवाद CSV (10 पंक्तियाँ) और xlsx वर्कपेपर (12 पंक्तियाँ) निर्यात करते हैं, और नीचे दाएँ केवल-पढ़ने वाला रेल zone_lookup, ratecard_validate और accessorial_check रखता है">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-freight-audit/main/docs/assets/dsh-freight-audit-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-freight-audit/main/docs/assets/dsh-freight-audit-flow-v5-light.svg" width="100%" alt="dsh-freight-audit संरचना: बिल CSV और रेटकार्ड JSON प्रति-शिपमेंट बही में जाते हैं — हर पंक्ति अपेक्षित लागत round((base + per_kg × kg) × (1 + fuel%)) से निकालती है, अंतर सेंट में दर्ज करती है और शून्य अक्ष के दोनों ओर बँटती है, बाएँ कम वसूली और दाएँ अधिक वसूली; 12 पंक्तियाँ स्थानीय bills तालिका में लिखी जाती हैं और +100 / −827 / नेट −727 सेंट में जुड़ती हैं; दो R1 राइट गेट विवाद CSV (10 पंक्तियाँ) और xlsx वर्कपेपर (12 पंक्तियाँ) निर्यात करते हैं, और नीचे दाएँ केवल-पढ़ने वाला रेल zone_lookup, ratecard_validate और accessorial_check रखता है">
 </picture>
 
 ## तीन चरणों में शुरुआत
@@ -149,11 +149,11 @@ node samples/quickstart/run.mjs --json   # कैनोनिकल परिण
 node samples/quickstart/run.mjs --check  # गोल्ड से तुलना; अंत में quickstart ok
 ```
 
-![dsh-freight-audit quickstart का वास्तविक रन आउटपुट](docs/assets/quickstart.png)
+![dsh-freight-audit quickstart का वास्तविक रन आउटपुट](https://raw.githubusercontent.com/PerryLink/dsh-freight-audit/main/docs/assets/quickstart.png)
 
 *स्क्रीनशॉट `node samples/quickstart/run.mjs --check` का वास्तविक टर्मिनल आउटपुट है; कमांड और आउटपुट हैश `screenshots.json` में दर्ज हैं (2026-11-02 का वास्तविक रन), और गोल्ड फ़ाइल `samples/quickstart/expected/result.json` है।*
 
-![dsh-freight-audit quickstart का वास्तविक रन आउटपुट](docs/assets/dsh-freight-audit-demo.gif)
+![dsh-freight-audit quickstart का वास्तविक रन आउटपुट](https://raw.githubusercontent.com/PerryLink/dsh-freight-audit/main/docs/assets/dsh-freight-audit-demo.gif)
 
 *उसी असली रन का एनिमेटेड संस्करण।*
 

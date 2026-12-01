@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-freight-audit-hero-en-dark.webp">
-  <img src="docs/assets/dsh-freight-audit-hero-en-light.webp" width="100%" alt="dsh-freight-audit banner: the title and two value lines on the left; on the right one shipment opened as an audit tape — billed 4900 − expected 4883 = variance +17 cents — above the 12-bill variance distribution (over 4, zero 2, under 6), totaling over +100 / under −827 / net −727 cents, with 10 rows in the dispute CSV and 12 rows in the xlsx workpaper">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-freight-audit/main/docs/assets/dsh-freight-audit-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-freight-audit/main/docs/assets/dsh-freight-audit-hero-en-light.webp" width="100%" alt="dsh-freight-audit banner: the title and two value lines on the left; on the right one shipment opened as an audit tape — billed 4900 − expected 4883 = variance +17 cents — above the 12-bill variance distribution (over 4, zero 2, under 6), totaling over +100 / under −827 / net −727 cents, with 10 rows in the dispute CSV and 12 rows in the xlsx workpaper">
 </picture>
 
 # dsh-freight-audit
@@ -43,8 +43,8 @@ A local pipeline for freight reconciliation: `freight_ratecard` stores one carri
 - **Not a fit**: manual records without weight or amount; direct TMS / carrier-portal integration (this package connects to no external system); replacing a formal claim or legal process.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-freight-audit-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-freight-audit-flow-v5-light.svg" width="100%" alt="dsh-freight-audit structure: the bills CSV and the ratecard JSON feed a per-shipment ledger — each row computes expected as round((base + per_kg × kg) × (1 + fuel%)), records the variance in cents and splits around a central zero axis, undercharge left and overcharge right; 12 rows are stored in the local bills table and summed to over +100 / under −827 / net −727 cents; two R1 write gates export the dispute CSV (10 rows) and the xlsx workpaper (12 rows), while the read-only rail holds zone_lookup, ratecard_validate and accessorial_check">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-freight-audit/main/docs/assets/dsh-freight-audit-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-freight-audit/main/docs/assets/dsh-freight-audit-flow-v5-light.svg" width="100%" alt="dsh-freight-audit structure: the bills CSV and the ratecard JSON feed a per-shipment ledger — each row computes expected as round((base + per_kg × kg) × (1 + fuel%)), records the variance in cents and splits around a central zero axis, undercharge left and overcharge right; 12 rows are stored in the local bills table and summed to over +100 / under −827 / net −727 cents; two R1 write gates export the dispute CSV (10 rows) and the xlsx workpaper (12 rows), while the read-only rail holds zone_lookup, ratecard_validate and accessorial_check">
 </picture>
 
 ## Three-step setup
@@ -149,11 +149,11 @@ node samples/quickstart/run.mjs --json   # canonical result (source of the gold 
 node samples/quickstart/run.mjs --check  # diff against the gold file, ends with quickstart ok
 ```
 
-![Real dsh-freight-audit quickstart run output](docs/assets/quickstart.png)
+![Real dsh-freight-audit quickstart run output](https://raw.githubusercontent.com/PerryLink/dsh-freight-audit/main/docs/assets/quickstart.png)
 
 *The screenshot is the real terminal output of `node samples/quickstart/run.mjs --check`; the command and output hashes are recorded in `screenshots.json` (real run on 2026-11-02), and the gold file is `samples/quickstart/expected/result.json`.*
 
-![Real dsh-freight-audit quickstart run output](docs/assets/dsh-freight-audit-demo.gif)
+![Real dsh-freight-audit quickstart run output](https://raw.githubusercontent.com/PerryLink/dsh-freight-audit/main/docs/assets/dsh-freight-audit-demo.gif)
 
 *The animated version of the same run.*
 

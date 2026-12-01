@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-freight-audit-hero-en-dark.webp">
-  <img src="docs/assets/dsh-freight-audit-hero-en-light.webp" width="100%" alt="Imagen de dsh-freight-audit: a la izquierda el título y dos líneas de valor; a la derecha, un envío abierto como cinta de auditoría — facturado 4900 − esperado 4883 = varianza +17 céntimos — sobre la distribución de la varianza de 12 facturas (cobro excesivo 4, cero 2, cobro insuficiente 6), con totales +100 / −827 / neto −727 céntimos; 10 filas al CSV de disputa y 12 filas a la hoja xlsx">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-freight-audit/main/docs/assets/dsh-freight-audit-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-freight-audit/main/docs/assets/dsh-freight-audit-hero-en-light.webp" width="100%" alt="Imagen de dsh-freight-audit: a la izquierda el título y dos líneas de valor; a la derecha, un envío abierto como cinta de auditoría — facturado 4900 − esperado 4883 = varianza +17 céntimos — sobre la distribución de la varianza de 12 facturas (cobro excesivo 4, cero 2, cobro insuficiente 6), con totales +100 / −827 / neto −727 céntimos; 10 filas al CSV de disputa y 12 filas a la hoja xlsx">
 </picture>
 
 # dsh-freight-audit
@@ -43,8 +43,8 @@ Una canalización local para la conciliación de fletes: `freight_ratecard` guar
 - **No adecuado para**: registros manuales sin peso ni importe; integración directa con TMS / portales de transportistas (este paquete no se conecta a ningún sistema externo); sustituir una reclamación formal o un proceso legal.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-freight-audit-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-freight-audit-flow-v5-light.svg" width="100%" alt="Estructura de dsh-freight-audit: el CSV de facturas y el JSON de tarifa entran en un libro por envío — cada fila calcula el esperado como round((base + per_kg × kg) × (1 + fuel%)), registra la varianza en céntimos y se divide en torno a un eje cero, cobro insuficiente a la izquierda y cobro excesivo a la derecha; 12 filas se guardan en la tabla local bills y suman +100 / −827 / neto −727 céntimos; dos puertas de escritura R1 exportan el CSV de disputa (10 filas) y la hoja xlsx (12 filas), y el carril de solo lectura mantiene zone_lookup, ratecard_validate y accessorial_check">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-freight-audit/main/docs/assets/dsh-freight-audit-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-freight-audit/main/docs/assets/dsh-freight-audit-flow-v5-light.svg" width="100%" alt="Estructura de dsh-freight-audit: el CSV de facturas y el JSON de tarifa entran en un libro por envío — cada fila calcula el esperado como round((base + per_kg × kg) × (1 + fuel%)), registra la varianza en céntimos y se divide en torno a un eje cero, cobro insuficiente a la izquierda y cobro excesivo a la derecha; 12 filas se guardan en la tabla local bills y suman +100 / −827 / neto −727 céntimos; dos puertas de escritura R1 exportan el CSV de disputa (10 filas) y la hoja xlsx (12 filas), y el carril de solo lectura mantiene zone_lookup, ratecard_validate y accessorial_check">
 </picture>
 
 ## Instalación en tres pasos
@@ -149,11 +149,11 @@ node samples/quickstart/run.mjs --json   # resultado canónico (origen del archi
 node samples/quickstart/run.mjs --check  # compara con el oro; termina con quickstart ok
 ```
 
-![Salida real de la ejecución del quickstart de dsh-freight-audit](docs/assets/quickstart.png)
+![Salida real de la ejecución del quickstart de dsh-freight-audit](https://raw.githubusercontent.com/PerryLink/dsh-freight-audit/main/docs/assets/quickstart.png)
 
 *La captura es la salida real de terminal de `node samples/quickstart/run.mjs --check`; el comando y los hashes de salida están en `screenshots.json` (ejecución real del 2026-11-02), y el archivo de oro es `samples/quickstart/expected/result.json`.*
 
-![Salida real de la ejecución del quickstart de dsh-freight-audit](docs/assets/dsh-freight-audit-demo.gif)
+![Salida real de la ejecución del quickstart de dsh-freight-audit](https://raw.githubusercontent.com/PerryLink/dsh-freight-audit/main/docs/assets/dsh-freight-audit-demo.gif)
 
 *La versión animada de la misma ejecución.*
 
