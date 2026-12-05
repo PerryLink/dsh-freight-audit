@@ -11,7 +11,7 @@
 
 Um plugin de auditoria de frete puramente local para DeepSeek Harness: tarifas versionadas, custo esperado a partir de base + por kg × peso mais um percentual de combustível, variação em centavos e uma planilha xlsx com um CSV de disputa — sem rede, sem chamada a modelo, sem upload.
 
-Última verificação: DeepSeek Harness `dsh-v0.2.3-alpha.1` (2026-11-22).
+Última verificação: DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-05).
 
 [Instalar](#instalação-em-três-passos) · [Configuração](#configuração) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
