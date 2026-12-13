@@ -137,7 +137,7 @@ Saída:
 
 - Resumo no terminal: número de faturas, faturas atípicas, variação total, cobrança a mais/a menos/líquido, tarifa de zona e problemas de tarifa/adicionais.
 - Arquivos: a planilha `xlsx` (`billed/expected/variance` por embarque) e o `CSV` de disputa, em `$DSH_HOME/storages/dsh-freight-audit/exports/`; a fatura original não é tocada.
-- Arquivo de ouro da amostra: `samples/quickstart/expected/result.json` (produzido por uma execução real).
+- Arquivo de ouro da amostra: `samples/quickstart/expected/result.json` (produzido por uma mockup ilustrativo (saída real renderizada)).
 
 ### Exemplos
 
@@ -151,7 +151,7 @@ node samples/quickstart/run.mjs --check  # compara com o ouro; termina com quick
 
 ![Saída real da execução do quickstart do dsh-freight-audit](https://raw.githubusercontent.com/PerryLink/dsh-freight-audit/main/docs/assets/quickstart.png)
 
-*A captura é a saída real de terminal de `node samples/quickstart/run.mjs --check`; o comando e os hashes de saída estão em `screenshots.json` (execução real de 2026-11-02), e o arquivo de ouro é `samples/quickstart/expected/result.json`.*
+*A captura é a saída real de terminal de `node samples/quickstart/run.mjs --check`; o comando e os hashes de saída estão em `screenshots.json` (mockup ilustrativo (saída real renderizada) de 2026-11-02), e o arquivo de ouro é `samples/quickstart/expected/result.json`.*
 
 ![Saída real da execução do quickstart do dsh-freight-audit](https://raw.githubusercontent.com/PerryLink/dsh-freight-audit/main/docs/assets/dsh-freight-audit-demo.gif)
 

@@ -3,31 +3,35 @@
     "path": "docs/assets/quickstart.png",
     "kind": "quickstart",
     "alt": "dsh-freight-audit quickstart terminal output",
-    "caption": "Real command: node samples/quickstart/run.mjs --check — synthetic carrier bill, 12 shipments in / 10 with a variance, net -727 cents (overcharge 100, undercharge 827), dispute CSV over 10 shipments, 3 rate-card issues and 4 accessorial issues. Rendered from the captured terminal output.",
+    "caption": "Illustrative mockup: rendered from command: node samples/quickstart/run.mjs --check — synthetic carrier bill, 12 shipments in / 10 with a variance, net -727 cents (overcharge 100, undercharge 827), dispute CSV over 10 shipments, 3 rate-card issues and 4 accessorial issues. Rendered from the captured terminal output.",
     "command": "node samples/quickstart/run.mjs --check",
     "run_at": "2026-11-02T14:15:29Z",
     "output_sha256": "0c4899abfe21e8df340777dbee41f6d816f2f6a0a1da0848e77fae90b3bfc3d5",
     "output_path": "samples/quickstart/expected/result.json",
     "log": "docs/assets/quickstart.log",
     "log_sha256": "f728ab99632318a5edf708f65d7180ace65bb2ef85af3be99bbb509dbbf55565",
-    "image_sha256": "7da5f848ca90d0a33cde940148f026afa486767f45b6b28f92afee1acbe1d5d7"
+    "image_sha256": "7da5f848ca90d0a33cde940148f026afa486767f45b6b28f92afee1acbe1d5d7",
+    "illustrative": true
   },
   {
     "path": "docs/assets/dsh-freight-audit-capability.png",
     "kind": "capability",
     "alt": "dsh-freight-audit real test run",
-    "caption": "Real command: node --test test/ratecard-validate.test.mjs — 4 tests passed, 0 failed (rate-card money/fuel/window checks and version overlap). Run 2026-11-01; the image is rendered from the captured terminal output."
+    "caption": "Illustrative mockup: rendered from command: node --test test/ratecard-validate.test.mjs — 4 tests passed, 0 failed (rate-card money/fuel/window checks and version overlap). Run 2026-11-01; the image is rendered from the captured terminal output.",
+    "illustrative": true
   },
   {
     "path": "docs/assets/dsh-freight-audit-flow.svg",
     "kind": "flow",
     "alt": "dsh-freight-audit flow diagram",
-    "caption": "Pipeline diagram, schematic not test evidence."
+    "caption": "Illustrative mockup: Pipeline diagram, schematic not test evidence.",
+    "illustrative": true
   },
   {
     "path": "docs/assets/dsh-freight-audit-capability2.png",
     "kind": "capability",
     "alt": "dsh-freight-audit second capability run",
-    "caption": "Real command: node --test test/accessorial.test.mjs — 4 tests passed, 0 failed (Accessorial charge validation: known types, duplicates, agreed list and total cap.) Run 2026-11-01; rendered from the captured terminal output."
+    "caption": "Illustrative mockup: rendered from command: node --test test/accessorial.test.mjs — 4 tests passed, 0 failed (Accessorial charge validation: known types, duplicates, agreed list and total cap.) Run 2026-11-01; rendered from the captured terminal output.",
+    "illustrative": true
   }
 ]

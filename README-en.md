@@ -151,9 +151,11 @@ node samples/quickstart/run.mjs --check  # diff against the gold file, ends with
 
 ![Real dsh-freight-audit quickstart run output](https://raw.githubusercontent.com/PerryLink/dsh-freight-audit/main/docs/assets/quickstart.png)
 
-*The screenshot is the real terminal output of `node samples/quickstart/run.mjs --check`; the command and output hashes are recorded in `screenshots.json` (real run on 2026-11-02), and the gold file is `samples/quickstart/expected/result.json`.*
+*The screenshot is the illustrative terminal-output render of `node samples/quickstart/run.mjs --check`; the command and output hashes are recorded in `screenshots.json` (real run on 2026-11-02), and the gold file is `samples/quickstart/expected/result.json`.*
 
 ![Real dsh-freight-audit quickstart run output](https://raw.githubusercontent.com/PerryLink/dsh-freight-audit/main/docs/assets/dsh-freight-audit-demo.gif)
+
+*Illustrative mockup — frames rendered from the real command output; not a screenshot.*
 
 *The animated version of the same run.*
 
@@ -308,7 +310,7 @@ node scripts/acceptance.mjs                               # re-run the public/sy
 node samples/quickstart/run.mjs --check                   # synthetic sample, should print quickstart ok
 ```
 
-Current version `0.2.6` (matches `package.json`). Tests: `node --test test/*.test.mjs` (10 test files, 29 cases; `pnpm test` builds first). The README images are generated programmatically by [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Python/Pillow for the 1440×576 bilingual light/dark hero webp, hand-written SVG for the 1100×660 light/dark structure pair shared by all five languages) and are safe to re-run: `python scripts/gen-readme-assets.py`.
+Current version `0.2.7` (matches `package.json`). Tests: `node --test test/*.test.mjs` (10 test files, 29 cases; `pnpm test` builds first). The README images are generated programmatically by [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Python/Pillow for the 1440×576 bilingual light/dark hero webp, hand-written SVG for the 1100×660 light/dark structure pair shared by all five languages) and are safe to re-run: `python scripts/gen-readme-assets.py`.
 
 Topics: `deepseek-harness`, `dsh`, `dsh-plugin`, `freight`, `audit`, `logistics`, `perrylink`, `ratecard`
 

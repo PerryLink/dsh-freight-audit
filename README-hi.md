@@ -155,7 +155,7 @@ node samples/quickstart/run.mjs --check  # गोल्ड से तुलन�
 
 ![dsh-freight-audit quickstart का वास्तविक रन आउटपुट](https://raw.githubusercontent.com/PerryLink/dsh-freight-audit/main/docs/assets/dsh-freight-audit-demo.gif)
 
-*उसी असली रन का एनिमेटेड संस्करण।*
+*उसी इलस्ट्रेटिव मॉकअप का एनिमेटेड संस्करण।*
 
 सार्वजनिक fixture स्वीकृति: `node scripts/acceptance.mjs` दोबारा चलाएँ; विवरण `ACCEPTANCE.csv` में:
 
