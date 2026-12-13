@@ -1,9 +1,8 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-freight-audit/main/docs/assets/dsh-freight-audit-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-freight-audit/main/docs/assets/dsh-freight-audit-hero-en-light.webp" width="100%" alt="dsh-freight-audit चित्र: बाईं ओर शीर्षक और दो मूल्य-पंक्तियाँ; दाईं ओर एक शिपमेंट ऑडिट टेप के रूप में — billed 4900 − expected 4883 = अंतर +17 सेंट — और नीचे 12 बिलों का अंतर वितरण (अधिक 4, शून्य 2, कम 6), कुल +100 / −827 / नेट −727 सेंट; 10 पंक्तियाँ विवाद CSV में और 12 पंक्तियाँ xlsx वर्कपेपर में">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-freight-audit/main/docs/assets/dsh-freight-audit-tool-card-2026-12-13.png" width="100%" alt="dsh-freight-audit का वास्तविक टूल-परिणाम कार्ड: DeepSeek Harness Web UI में freight_recovery_summary कॉल खुला हुआ, उसके इनपुट आर्ग्युमेंट और आउटपुट रिकवरी सारांश के साथ">
+
+<sub>वास्तविक स्क्रीनशॉट (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): <code>freight_recovery_summary</code> टूल-परिणाम का Web UI रेंडर — इनपुट में कैरियर और रेटकार्ड वर्ज़न और आउटपुट में टूल का वास्तविक रिकवरी सारांश; ऊपर की संकुचित पंक्तियाँ इसी वास्तविक रन के अन्य सात टूल कॉल हैं। सत्र वास्तविक टूल-आउटपुट से बनाए fixture से लोड हुआ, कोई mockup नहीं।</sub>
 
 # dsh-freight-audit
 
@@ -308,7 +307,7 @@ node scripts/acceptance.mjs                               # सार्वज�
 node samples/quickstart/run.mjs --check                   # सिंथेटिक नमूना; quickstart ok छापना चाहिए
 ```
 
-मौजूदा वर्ज़न `0.2.1` (`package.json` से मेल)। परीक्षण: `node --test test/*.test.mjs` (10 परीक्षण फ़ाइलें, 29 केस; `pnpm test` पहले बिल्ड करता है)। README की छवियाँ [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) से प्रोग्रामेटिक रूप से बनती हैं (Python/Pillow से 1440×576 द्विभाषी हल्का/गहरा hero webp और हाथ से लिखा SVG 1100×660 हल्का/गहरा संरचना जोड़ी, पाँचों भाषाओं में साझा) और दोबारा चलाई जा सकती हैं: `python scripts/gen-readme-assets.py`.
+मौजूदा वर्ज़न `0.2.9` (`package.json` से मेल)। परीक्षण: `node --test test/*.test.mjs` (10 परीक्षण फ़ाइलें, 29 केस; `pnpm test` पहले बिल्ड करता है)। संरचना-आरेख और प्रोग्रामेटिक hero बैनर अब भी [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) से बनते हैं (Python/Pillow से 1440×576 द्विभाषी हल्का/गहरा hero webp और हाथ से लिखा SVG 1100×660 हल्का/गहरा संरचना जोड़ी, पाँचों भाषाओं में साझा; दोबारा चलाई जा सकती हैं: `python scripts/gen-readme-assets.py`); **README का hero अब वास्तविक स्क्रीनशॉट है** — `docs/assets/dsh-freight-audit-tool-card-2026-12-13.png`, जिसे DSH v0.3.0-rc.1 Web UI द्वारा वास्तविक टूल-आउटपुट वाले सत्र को रेंडर करने के बाद Playwright से लिया गया; सत्र `00-live/fleet-2026-12-13/assets/toolview-capture/` की पाइपलाइन ने अलग `DSH_HOME` में बनाया (2026-12-13)। पुराने प्रोग्रामेटिक hero बैनर और पुराना फ़्लो डायग्राम बाहरी लिंक के लिए `docs/assets/` में बने रहते हैं।
 
 Topics: `deepseek-harness`, `dsh`, `dsh-plugin`, `freight`, `audit`, `logistics`, `perrylink`, `ratecard`
 

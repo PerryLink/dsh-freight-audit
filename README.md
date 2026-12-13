@@ -1,9 +1,8 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-freight-audit/main/docs/assets/dsh-freight-audit-hero-zh-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-freight-audit/main/docs/assets/dsh-freight-audit-hero-zh-light.webp" width="100%" alt="dsh-freight-audit 配图：左列是标题与两行价值句；右侧把 SHP-0004 一票摊开——账单 4900 分 − 应计 4883 分 = 差额 +17 分，下方是 12 票差额分布（多收 4 · 零差 2 · 少收 6），合计多收 +100 / 少收 −827 / 净额 −727 分，10 票进争议 CSV、12 行进 xlsx 底稿">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-freight-audit/main/docs/assets/dsh-freight-audit-tool-card-2026-12-13.png" width="100%" alt="dsh-freight-audit 真实工具结果卡片：DeepSeek Harness Web UI 中 freight_recovery_summary 工具调用展开后的输入参数与输出追回汇总">
+
+<sub>真实截图（2026-12-13，DSH <code>dsh-v0.3.0-rc.1</code>）：Web UI 对 <code>freight_recovery_summary</code> 工具结果的真实渲染——输入为承运商与费率卡版本，输出为工具真实返回的追回汇总；上方折叠行是同一次真实运行里的其余 7 个工具调用。会话由真实工具输出构造成 fixture，再交给宿主读取与渲染，非示意图。</sub>
 
 # dsh-freight-audit
 
@@ -306,7 +305,7 @@ node scripts/acceptance.mjs                               # 重跑公开/合成�
 node samples/quickstart/run.mjs --check                   # 合成样例，应输出 quickstart ok
 ```
 
-当前版本 `0.2.7`（与 `package.json` 一致）。测试：`node --test test/*.test.mjs`（10 个测试文件、29 个用例；`pnpm test` 已内置构建步骤）。配图由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成（Python/Pillow 出 1440×576 hero 双语深浅 webp，手写 SVG 出 1100×660 结构图深浅双版，五语共用），可重复执行：`python scripts/gen-readme-assets.py`。
+当前版本 `0.2.9`（与 `package.json` 一致）。测试：`node --test test/*.test.mjs`（10 个测试文件、29 个用例；`pnpm test` 已内置构建步骤）。结构图与程序化 hero 横幅仍由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 生成（Python/Pillow 出 1440×576 hero 双语深浅 webp，手写 SVG 出 1100×660 结构图深浅双版，五语共用；可重复执行：`python scripts/gen-readme-assets.py`）；**README 的 hero 已换成真实截图** `docs/assets/dsh-freight-audit-tool-card-2026-12-13.png`——由 `00-live/fleet-2026-12-13/assets/toolview-capture/` 的管线在隔离 `DSH_HOME` 中构造真实工具输出会话，再由 DSH v0.3.0-rc.1 Web UI 渲染并 Playwright 截图（2026-12-13）。程序生成的旧 hero 横幅与旧流程图保留在 `docs/assets/` 供外链使用。
 
 Topics：`deepseek-harness`, `dsh`, `dsh-plugin`, `freight`, `audit`, `logistics`, `perrylink`, `ratecard`
 

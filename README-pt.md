@@ -1,9 +1,8 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-freight-audit/main/docs/assets/dsh-freight-audit-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-freight-audit/main/docs/assets/dsh-freight-audit-hero-en-light.webp" width="100%" alt="Imagem do dsh-freight-audit: à esquerda o título e duas linhas de valor; à direita, um embarque aberto como fita de auditoria — faturado 4900 − esperado 4883 = variação +17 centavos — sobre a distribuição da variação de 12 faturas (cobrança a mais 4, zero 2, cobrança a menos 6), com totais +100 / −827 / líquido −727 centavos; 10 linhas no CSV de disputa e 12 linhas na planilha xlsx">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-freight-audit/main/docs/assets/dsh-freight-audit-tool-card-2026-12-13.png" width="100%" alt="Cartão real do resultado da ferramenta dsh-freight-audit: a chamada freight_recovery_summary expandida na interface web do DeepSeek Harness, com os argumentos de entrada e o resumo de recuperação de saída">
+
+<sub>Captura real (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): renderização da interface web do resultado de <code>freight_recovery_summary</code> — a transportadora e a versão da tarifa como entrada e o resumo real de recuperação da ferramenta como saída; as linhas recolhidas acima são as outras sete chamadas desta mesma execução real. A sessão é um fixture construído a partir da saída real e carregado pelo host, não um mockup.</sub>
 
 # dsh-freight-audit
 
@@ -308,7 +307,7 @@ node scripts/acceptance.mjs                               # repetir a aceitaçã
 node samples/quickstart/run.mjs --check                   # amostra sintética; deve imprimir quickstart ok
 ```
 
-Versão atual `0.2.1` (confere com `package.json`). Testes: `node --test test/*.test.mjs` (10 arquivos de teste, 29 casos; `pnpm test` compila primeiro). As imagens do README são geradas programaticamente por [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Python/Pillow para o hero bilíngue 1440×576 claro/escuro e SVG escrito à mão para o par de estrutura 1100×660 claro/escuro compartilhado pelos cinco idiomas) e podem ser repetidas: `python scripts/gen-readme-assets.py`.
+Versão atual `0.2.9` (confere com `package.json`). Testes: `node --test test/*.test.mjs` (10 arquivos de teste, 29 casos; `pnpm test` compila primeiro). O diagrama de estrutura e os banners hero programáticos continuam a ser gerados por [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Python/Pillow para o hero bilíngue 1440×576 claro/escuro e SVG escrito à mão para o par de estrutura 1100×660 claro/escuro compartilhado pelos cinco idiomas; podem ser repetidas: `python scripts/gen-readme-assets.py`); o **hero do README é agora uma captura real**, `docs/assets/dsh-freight-audit-tool-card-2026-12-13.png`, obtida com Playwright depois de a interface web do DSH v0.3.0-rc.1 renderizar uma sessão fixture com a saída real da ferramenta criada pela pipeline em `00-live/fleet-2026-12-13/assets/toolview-capture/` num `DSH_HOME` isolado (2026-12-13). Os banners hero antigos gerados e o diagrama de fluxo permanecem em `docs/assets/` para links externos.
 
 Topics: `deepseek-harness`, `dsh`, `dsh-plugin`, `freight`, `audit`, `logistics`, `perrylink`, `ratecard`
 

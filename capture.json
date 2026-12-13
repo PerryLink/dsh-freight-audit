@@ -1,0 +1,61 @@
+{
+  "schema": "dsh-capture/v1",
+  "repository": "dsh-freight-audit",
+  "storyboard": [
+    "$ node samples/quickstart/run.mjs --check"
+  ],
+  "commands": [
+    "node samples/quickstart/run.mjs --check"
+  ],
+  "illustrative": true,
+  "illustrativeNote": "Images under docs/assets labelled illustrative are mockups rendered from real command output. The hero image is now a REAL tool-result-card screenshot captured by the toolview pipeline (00-live/fleet-2026-12-13/assets/toolview-capture/README.md): a fixture session built from the tools' real output, rendered by the live DSH v0.3.0-rc.1 Web UI and captured with Playwright.",
+  "realCaptures": [
+    {
+      "path": "docs/assets/dsh-freight-audit-tool-card-2026-12-13.png",
+      "kind": "tool-result-card",
+      "real": true,
+      "illustrative": false,
+      "dsh_version": "dsh-v0.3.0-rc.1",
+      "captured_at": "2026-12-13T12:10:24.916Z",
+      "viewport": "1440x900",
+      "browser": "Chromium headless 149.0.7827.55 via Playwright 1.61.1 (--no-sandbox)",
+      "session_id": "toolview-freight-20261213",
+      "session_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-g/toolview-freight-20261213/session.v4.jsonl",
+      "tool": "freight_recovery_summary",
+      "tools_in_session": [
+        "freight_ratecard",
+        "freight_audit",
+        "freight_recovery_summary",
+        "freight_export",
+        "freight_dispute",
+        "freight_ratecard_validate",
+        "freight_accessorial_check",
+        "freight_zone_lookup"
+      ],
+      "spec_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-g/spec-dsh-freight-audit.json",
+      "session_builder": "make-session.mjs (validate via shipped v4 reader restoreReleasedV4Artifact, then write session.v4.jsonl under an isolated DSH_HOME)",
+      "generation_command": "DSH_HOME=<isolated> dsh web --no-open --port <p>  # then node fixtures-g/scripts/capture-real-g.mjs <token-url-file> fixtures-g/plan-freight.json",
+      "pipeline_doc": "00-live/fleet-2026-12-13/assets/toolview-capture/README.md",
+      "selectors": {
+        "tool_card": "[data-tool=\"freight_recovery_summary\"]",
+        "card_state_ok": "[data-tool=\"freight_recovery_summary\"][data-state=\"ok\"]",
+        "expand_turn_process": "button[data-turn-process]",
+        "expand_tool_group": "button[data-process-activity=\"tools\"]",
+        "expand_card": "[data-tool=\"freight_recovery_summary\"] [data-disclosure-row]"
+      },
+      "assertions": [
+        "the fixture session declares exactly 8 tool calls in one completed turn, run as the repo's real quickstart workflow; the capture targets the [data-tool=\"freight_recovery_summary\"] card",
+        "card data-state == \"ok\" (data-variant \"others\")",
+        "card innerText contains \"freight_recovery_summary\", \"carrier\": \"SYN-LTL\", \"version\": \"v2026\" and the real output line \"recovery net=-727\"",
+        "the same page shows the other seven real tool calls (freight_ratecard, freight_audit, freight_export, freight_dispute, freight_ratecard_validate, freight_accessorial_check, freight_zone_lookup) and their real one-line outputs where the expanded cards expose them",
+        "page contains the real final assistant summary: \"核对完成：12 票账单按费率卡逐票复算，差额合计 -727 分（异常 10 票）\"",
+        "zero page errors; viewport 1440x900; PNG 127,328 B <= 400 KB"
+      ],
+      "image_sha256": "ba3f12412c8603144c861e7cc5b94db0a2571cf126f6cda5953d76304822c9c6",
+      "image_bytes": 127328,
+      "alt": "dsh-freight-audit real tool-result card: the freight_recovery_summary call expanded in the DeepSeek Harness Web UI, showing its input arguments and recovery summary output",
+      "caption": "Real screenshot: the DSH v0.3.0-rc.1 Web UI rendering the freight_recovery_summary tool result from a fixture session built with the tools' real quickstart output (12 synthetic bills, net -727 cents, 10 dispute rows, 12 workpaper rows). Not a mockup."
+    }
+  ],
+  "heroRealCapture": "docs/assets/dsh-freight-audit-tool-card-2026-12-13.png"
+}

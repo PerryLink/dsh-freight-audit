@@ -42,6 +42,12 @@
 
 ## [Unreleased]
 
+## [0.2.9] - 2026-12-13
+
+### Changed
+
+- Docs: the five-language README hero is now a **real tool-result-card screenshot** instead of an illustrative banner — `docs/assets/dsh-freight-audit-tool-card-2026-12-13.png`, captured with Playwright from the live DeepSeek Harness `dsh-v0.3.0-rc.1` Web UI rendering a fixture session built from this plugin's real quickstart output (the eight-tool run: 12 synthetic bills, net -727 cents, 10 dispute rows, 12 workpaper rows). `capture.json` (new) and `screenshots.json` record the capture as `real: true` together with the session fixture, generation command, selectors and assertions. Generated banner/flow/demo images stay in docs/assets. Version lines in all five READMEs synced to 0.2.9. No code/API change.
+
 ## [0.2.8] - 2026-12-13
 
 ### Changed

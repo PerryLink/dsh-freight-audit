@@ -33,5 +33,35 @@
     "alt": "dsh-freight-audit second capability run",
     "caption": "Illustrative mockup: rendered from command: node --test test/accessorial.test.mjs — 4 tests passed, 0 failed (Accessorial charge validation: known types, duplicates, agreed list and total cap.) Run 2026-11-01; rendered from the captured terminal output.",
     "illustrative": true
+  },
+  {
+    "path": "docs/assets/dsh-freight-audit-tool-card-2026-12-13.png",
+    "kind": "tool-result-card",
+    "alt": "dsh-freight-audit real tool-result card: the freight_recovery_summary call expanded in the DeepSeek Harness Web UI, showing its input arguments and recovery summary output",
+    "caption": "Real screenshot: the DSH v0.3.0-rc.1 Web UI rendering the freight_recovery_summary tool result from a fixture session built with the tools' real quickstart output (12 synthetic bills, net -727 cents, 10 dispute rows, 12 workpaper rows). Not a mockup.",
+    "real": true,
+    "dsh_version": "dsh-v0.3.0-rc.1",
+    "captured_at": "2026-12-13T12:10:24.916Z",
+    "viewport": "1440x900",
+    "session_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-g/toolview-freight-20261213/session.v4.jsonl",
+    "session_id": "toolview-freight-20261213",
+    "generation_command": "DSH_HOME=<isolated> dsh web --no-open --port <p>  # then node fixtures-g/scripts/capture-real-g.mjs <token-url-file> fixtures-g/plan-freight.json",
+    "selectors": {
+      "tool_card": "[data-tool=\"freight_recovery_summary\"]",
+      "card_state_ok": "[data-tool=\"freight_recovery_summary\"][data-state=\"ok\"]",
+      "expand_turn_process": "button[data-turn-process]",
+      "expand_tool_group": "button[data-process-activity=\"tools\"]",
+      "expand_card": "[data-tool=\"freight_recovery_summary\"] [data-disclosure-row]"
+    },
+    "assertions": [
+      "the fixture session declares exactly 8 tool calls in one completed turn, run as the repo's real quickstart workflow; the capture targets the [data-tool=\"freight_recovery_summary\"] card",
+      "card data-state == \"ok\" (data-variant \"others\")",
+      "card innerText contains \"freight_recovery_summary\", \"carrier\": \"SYN-LTL\", \"version\": \"v2026\" and the real output line \"recovery net=-727\"",
+      "the same page shows the other seven real tool calls (freight_ratecard, freight_audit, freight_export, freight_dispute, freight_ratecard_validate, freight_accessorial_check, freight_zone_lookup) and their real one-line outputs where the expanded cards expose them",
+      "page contains the real final assistant summary: \"核对完成：12 票账单按费率卡逐票复算，差额合计 -727 分（异常 10 票）\"",
+      "zero page errors; viewport 1440x900; PNG 127,328 B <= 400 KB"
+    ],
+    "image_sha256": "ba3f12412c8603144c861e7cc5b94db0a2571cf126f6cda5953d76304822c9c6",
+    "image_bytes": 127328
   }
 ]
