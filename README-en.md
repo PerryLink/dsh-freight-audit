@@ -6,6 +6,8 @@
 
 # dsh-freight-audit
 
+Current version `0.2.9`.
+
 **Reconcile carrier bills line by line against your ratecard — see what was overcharged, what was undercharged, and export the dispute file plus workpaper.**
 
 A purely local freight-audit plugin for DeepSeek Harness: versioned ratecards, expected cost from base + per-kg × weight plus a fuel percentage, cent-level variance, and an xlsx workpaper with a dispute CSV — no network, no model call, no upload.

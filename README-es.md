@@ -6,6 +6,8 @@
 
 # dsh-freight-audit
 
+Versión actual `0.2.9`.
+
 **Concilia las facturas de los transportistas línea a línea contra tu tarifa: mira qué se cobró de más y de menos, y exporta el archivo de disputa con la hoja de trabajo.**
 
 Un plugin de auditoría de fletes puramente local para DeepSeek Harness: tarifas versionadas, coste esperado a partir de base + por kg × peso más un porcentaje de combustible, varianza al céntimo y una hoja de trabajo xlsx con un CSV de disputa — sin red, sin llamadas a un modelo, sin subidas.

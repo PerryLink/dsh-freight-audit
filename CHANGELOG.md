@@ -42,6 +42,10 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- Docs: add the standard `current version` line right after the H1 in all five READMEs (`0.2.9`, matching `package.json`).
+
 ## [0.2.9] - 2026-12-13
 
 ### Changed
