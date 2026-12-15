@@ -1,5 +1,14 @@
 # Changelog
 
+## [Unreleased]
+
+## [0.2.10] - 2026-12-15
+
+### Fixed
+
+- Docs: add the standard `current version` line right after the H1 in all five READMEs (`0.2.10`, matching `package.json`).
+- Audit follow-ups, asset/documentation refresh, and release metadata alignment; DSH 0.3.x compatibility.
+
 ## [0.2.0] — 2026-11-13
 
 ### Breaking
@@ -39,12 +48,6 @@
 ### Added
 
 - `freight_accessorial_check`: accessorial charge validation — known charge types, non-negative integer amounts, duplicates, agreed-list membership and an optional total cap. Verified by `node --test test/*.test.mjs` (13/13).
-
-## [Unreleased]
-
-### Fixed
-
-- Docs: add the standard `current version` line right after the H1 in all five READMEs (`0.2.9`, matching `package.json`).
 
 ## [0.2.9] - 2026-12-13
 
