@@ -17,10 +17,10 @@ DeepSeek Harness के लिए पूरी तरह स्थानीय �
 [इंस्टॉल](#तीन-चरणों-में-शुरुआत) · [कॉन्फ़िगरेशन](#कॉन्फ़िगरेशन) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#संगतता)
+[![DSH](https://img.shields.io/badge/DSH-%3E%3D0.2.1--rc.3%20%3C0.4.0%20%7C%7C%20%3E%3D0.2.3--0%20%3C0.3.0--0-4B67B4?style=flat-square&labelColor=2B3245)](#संगतता)
 [![npm](https://img.shields.io/npm/v/dsh-freight-audit?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-freight-audit)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-freight-audit/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-freight-audit/actions/workflows/ci.yml)
-[![Node](https://img.shields.io/badge/node-%3E%3D24.9%20%3C25-339933?style=flat-square&labelColor=2B3245)](#संगतता)
+[![Node](https://img.shields.io/badge/node-%3E%3D24.9.0%20%3C25-339933?style=flat-square&labelColor=2B3245)](#संगतता)
 
 [![Stars](https://img.shields.io/github/stars/PerryLink/dsh-freight-audit?style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-freight-audit/stargazers)
 [![npm downloads](https://img.shields.io/npm/dm/dsh-freight-audit?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-freight-audit)
@@ -100,7 +100,7 @@ dsh plugin --profile <profile> add dsh-freight-audit
 
 ## मुख्य क्षमताएँ
 
-- **वर्ज़न वाले रेटकार्ड** — `freight_ratecard` का `set` एक रेटकार्ड सहेजता है और `list` सब पढ़ता है; एक ही कैरियर के दो वर्ज़न की प्रभावी अवधि ओवरलैप होने पर स्पष्ट रूप से अस्वीकार होती है (`E_FREIGHT_RATE_OVERLAP`), और `effective_to` न देने का अर्थ है वर्ज़न खुला है।
+- **वर्ज़न वाले रेटकार्ड** — `freight_ratecard` का `set` एक रेटकार्ड सहेजता है और `list` सब पढ़ता है; एक ही कैरियर के दो वर्ज़न की प्रभावी अवधि ओवरलैप होने पर स्पष्ट रूप से अस्वीकार होती है (`E_FREIGHT_RATE_OVERLAP`), और `effective_to` न देने का अर्थ है वर्ज़न खुला है; मौजूदा `carrier+version` दोबारा सेट करना `E_FREIGHT_RATE_DUPLICATE` से अस्वीकार होता है जब तक `replace: true` न दिया जाए।
 - **प्रति-शिपमेंट ऑडिट और अंतर** — `freight_audit` बिल CSV पार्स करता है, हर शिपमेंट की अपेक्षित लागत और अंतर (सेंट में) निकालता है, प्रति-शिपमेंट परिणाम स्थानीय स्टोरेज डोमेन में लिखता है और अपवाद शिपमेंट आईडी की सूची लौटाता है।
 - **रिकवरी सारांश** — `freight_recovery_summary` किसी कैरियर/वर्ज़न के लिए अधिक वसूली, कम वसूली और नेट जोड़ता है; रीड-ओनली, सहेजे बिलों को कभी अधिलेखित नहीं करता।
 - **विवाद निर्यात** — `freight_dispute` केवल गैर-शून्य अंतर वाले बिल चुनकर विवाद-समीक्षा CSV निर्यात करता है; टेक्स्ट फ़ील्ड फ़ॉर्मूला इंजेक्शन के विरुद्ध निष्क्रिय किए जाते हैं, पथ safe-path गार्ड से गुजरता है, और कैरियर को कुछ नहीं भेजा जाता।
@@ -202,7 +202,7 @@ node samples/quickstart/run.mjs --check  # गोल्ड से तुलन�
 
 `freight_accessorial_check` 12 एक्सेसोरियल प्रकार समझता है: `fuel`, `detention`, `liftgate`, `residential`, `inside_delivery`, `appointment`, `oversize`, `hazmat`, `waiting_time`, `reweigh`, `redelivery`, `storage`.
 
-त्रुटियाँ एक ही प्रारूप में हैं — सरल संदेश, `E_XXX` कोड और अगला कदम। त्रुटि कोड में शामिल हैं: `E_FREIGHT_CSV_INVALID`, `E_FREIGHT_RATE_MISSING`, `E_FREIGHT_RATE_OVERLAP`, `E_FREIGHT_EXPORT_FAILED`, `E_FREIGHT_PATH_INVALID`, `E_FREIGHT_PATH_NOT_ALLOWED`. वैलिडेटर और एक्सेसोरियल टूल `E_FREIGHT_RATE_INVALID` तथा `E_FREIGHT_ACCESSORIAL_*` समस्या कोड भी लौटाते हैं। प्रति कोड लक्षण/कारण/क्रिया: [TROUBLESHOOTING.md](TROUBLESHOOTING.md)।
+त्रुटियाँ एक ही प्रारूप में हैं — सरल संदेश, `E_XXX` कोड और अगला कदम। त्रुटि कोड में शामिल हैं: `E_FREIGHT_CSV_INVALID`, `E_FREIGHT_RATE_MISSING`, `E_FREIGHT_RATE_OVERLAP`, `E_FREIGHT_RATE_DUPLICATE`, `E_FREIGHT_EXPORT_FAILED`, `E_FREIGHT_PATH_INVALID`, `E_FREIGHT_PATH_NOT_ALLOWED`. वैलिडेटर और एक्सेसोरियल टूल `E_FREIGHT_RATE_INVALID` तथा `E_FREIGHT_ACCESSORIAL_*` समस्या कोड भी लौटाते हैं। प्रति कोड लक्षण/कारण/क्रिया: [TROUBLESHOOTING.md](TROUBLESHOOTING.md)।
 
 </details>
 
@@ -218,7 +218,7 @@ node samples/quickstart/run.mjs --check  # गोल्ड से तुलन�
 <details>
 <summary>इंस्टॉल नहीं हो रहा, क्या करें?</summary>
 
-DSH `>=0.2.1-rc.3 <0.4.0` और Node `>=24.9 <25` की पुष्टि करें, फिर नए `DSH_HOME` के साथ दोबारा कोशिश करें; पूरे चरण [TROUBLESHOOTING.md](TROUBLESHOOTING.md) के आइटम 1 में हैं।
+DSH `>=0.2.1-rc.3 <0.4.0 || >=0.2.3-0 <0.3.0-0` और Node `>=24.9.0 <25` की पुष्टि करें, फिर नए `DSH_HOME` के साथ दोबारा कोशिश करें; पूरे चरण [TROUBLESHOOTING.md](TROUBLESHOOTING.md) के आइटम 1 में हैं।
 
 </details>
 
@@ -274,7 +274,7 @@ DSH `>=0.2.1-rc.3 <0.4.0` और Node `>=24.9 <25` की पुष्टि क
 
 | सतह | स्थिति |
 |---|---|
-| Harness | DeepSeek Harness `>=0.2.1-rc.3 <0.4.0` (`package.json` में `engines.dsh`) |
+| Harness | DeepSeek Harness `>=0.2.1-rc.3 <0.4.0 \|\| >=0.2.3-0 <0.3.0-0` (`package.json` में `engines.dsh`) |
 | Node | `>=24.9.0 <25` (`.nvmrc`: 24) |
 | प्लेटफ़ॉर्म | जहाँ DSH चलता है; केवल स्थानीय फ़ाइलें |
 | डेटा | न नेटवर्क, न मॉडल कॉल, न अपलोड |
@@ -302,7 +302,7 @@ DSH `>=0.2.1-rc.3 <0.4.0` और Node `>=24.9 <25` की पुष्टि क
 ## विकास
 
 ```sh
-pnpm install --frozen-lockfile                            # node >=24.9 <25
+pnpm install --frozen-lockfile                            # node >=24.9.0 <25
 pnpm build && pnpm lint && pnpm typecheck && pnpm test    # tsc बिल्ड + lint + 28 node --test केस
 pnpm gate:sku12                                           # स्वीकृति गेट (ACCEPTANCE.csv)
 node scripts/acceptance.mjs                               # सार्वजनिक/सिंथेटिक स्वीकृति दोबारा चलाएँ

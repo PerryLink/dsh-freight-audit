@@ -17,10 +17,10 @@ Last verified on DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
 [Install](#three-step-setup) · [Configuration](#configuration) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibility)
+[![DSH](https://img.shields.io/badge/DSH-%3E%3D0.2.1--rc.3%20%3C0.4.0%20%7C%7C%20%3E%3D0.2.3--0%20%3C0.3.0--0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibility)
 [![npm](https://img.shields.io/npm/v/dsh-freight-audit?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-freight-audit)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-freight-audit/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-freight-audit/actions/workflows/ci.yml)
-[![Node](https://img.shields.io/badge/node-%3E%3D24.9%20%3C25-339933?style=flat-square&labelColor=2B3245)](#compatibility)
+[![Node](https://img.shields.io/badge/node-%3E%3D24.9.0%20%3C25-339933?style=flat-square&labelColor=2B3245)](#compatibility)
 
 [![Stars](https://img.shields.io/github/stars/PerryLink/dsh-freight-audit?style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-freight-audit/stargazers)
 [![npm downloads](https://img.shields.io/npm/dm/dsh-freight-audit?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-freight-audit)
@@ -100,7 +100,7 @@ Every PerryLink plugin is listed in the built-in DSH Desktop market: **Market �
 
 ## Core capabilities
 
-- **Versioned ratecards** — `freight_ratecard` with `set` stores a ratecard and `list` reads them all; two versions of the same carrier whose effective windows overlap are rejected loudly (`E_FREIGHT_RATE_OVERLAP`), and a missing `effective_to` means the version stays open-ended.
+- **Versioned ratecards** — `freight_ratecard` with `set` stores a ratecard and `list` reads them all; two versions of the same carrier whose effective windows overlap are rejected loudly (`E_FREIGHT_RATE_OVERLAP`), and a missing `effective_to` means the version stays open-ended; re-setting an existing `carrier+version` is rejected (`E_FREIGHT_RATE_DUPLICATE`) unless `replace: true` is passed explicitly.
 - **Per-shipment audit and variance** — `freight_audit` parses the bill CSV, computes expected cost and variance per shipment (in cents), writes the per-shipment result into the local storage domain, and returns the list of outlier shipment ids.
 - **Recovery summary** — `freight_recovery_summary` aggregates overcharge, undercharge, and net for a carrier/version; read-only, it never overwrites stored bills.
 - **Dispute export** — `freight_dispute` selects only non-zero variances and exports a dispute-review CSV; text fields are formula-injection-neutralized, the path goes through the safe-path guard, and nothing is submitted to the carrier.
@@ -204,7 +204,7 @@ The storage location can be overridden with the `DSH_FREIGHT_HOME` environment v
 
 `freight_accessorial_check` understands 12 accessorial types: `fuel`, `detention`, `liftgate`, `residential`, `inside_delivery`, `appointment`, `oversize`, `hazmat`, `waiting_time`, `reweigh`, `redelivery`, `storage`.
 
-Errors follow one format — a plain one-line message, an `E_XXX` code, and the next step. Error codes include: `E_FREIGHT_CSV_INVALID`, `E_FREIGHT_RATE_MISSING`, `E_FREIGHT_RATE_OVERLAP`, `E_FREIGHT_EXPORT_FAILED`, `E_FREIGHT_PATH_INVALID`, `E_FREIGHT_PATH_NOT_ALLOWED`. The validator and accessorial tools also return `E_FREIGHT_RATE_INVALID` and `E_FREIGHT_ACCESSORIAL_*` issue codes. Symptom/cause/action per code: [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
+Errors follow one format — a plain one-line message, an `E_XXX` code, and the next step. Error codes include: `E_FREIGHT_CSV_INVALID`, `E_FREIGHT_RATE_MISSING`, `E_FREIGHT_RATE_OVERLAP`, `E_FREIGHT_RATE_DUPLICATE`, `E_FREIGHT_EXPORT_FAILED`, `E_FREIGHT_PATH_INVALID`, `E_FREIGHT_PATH_NOT_ALLOWED`. The validator and accessorial tools also return `E_FREIGHT_RATE_INVALID` and `E_FREIGHT_ACCESSORIAL_*` issue codes. Symptom/cause/action per code: [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
 
 </details>
 
@@ -220,7 +220,7 @@ Ratecards and per-shipment results are written only to the local storage domain 
 <details>
 <summary>Install fails — what now?</summary>
 
-Confirm DSH `>=0.2.1-rc.3 <0.4.0` and Node `>=24.9 <25`, then retry with a fresh `DSH_HOME`; the full steps are in [TROUBLESHOOTING.md](TROUBLESHOOTING.md), item 1.
+Confirm DSH `>=0.2.1-rc.3 <0.4.0 || >=0.2.3-0 <0.3.0-0` and Node `>=24.9.0 <25`, then retry with a fresh `DSH_HOME`; the full steps are in [TROUBLESHOOTING.md](TROUBLESHOOTING.md), item 1.
 
 </details>
 
@@ -276,7 +276,7 @@ No. The tools, the sample, and the exports all run on your machine; the source c
 
 | Surface | Status |
 |---|---|
-| Harness | DeepSeek Harness `>=0.2.1-rc.3 <0.4.0` (`engines.dsh` in `package.json`) |
+| Harness | DeepSeek Harness `>=0.2.1-rc.3 <0.4.0 \|\| >=0.2.3-0 <0.3.0-0` (`engines.dsh` in `package.json`) |
 | Node | `>=24.9.0 <25` (`.nvmrc`: 24) |
 | Platforms | Anywhere DSH runs; local files only |
 | Data | No network, no model call, no upload |
@@ -304,7 +304,7 @@ Each checker is a separate package with its own rule pack and version; install o
 ## Development
 
 ```sh
-pnpm install --frozen-lockfile                            # node >=24.9 <25
+pnpm install --frozen-lockfile                            # node >=24.9.0 <25
 pnpm build && pnpm lint && pnpm typecheck && pnpm test    # tsc build + lint + 29 node --test cases
 pnpm gate:sku12                                           # acceptance gate (ACCEPTANCE.csv)
 node scripts/acceptance.mjs                               # re-run the public/synthetic acceptance

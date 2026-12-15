@@ -17,10 +17,10 @@ Um plugin de auditoria de frete puramente local para DeepSeek Harness: tarifas v
 [Instalar](#instalação-em-três-passos) · [Configuração](#configuração) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibilidade)
+[![DSH](https://img.shields.io/badge/DSH-%3E%3D0.2.1--rc.3%20%3C0.4.0%20%7C%7C%20%3E%3D0.2.3--0%20%3C0.3.0--0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibilidade)
 [![npm](https://img.shields.io/npm/v/dsh-freight-audit?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-freight-audit)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-freight-audit/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-freight-audit/actions/workflows/ci.yml)
-[![Node](https://img.shields.io/badge/node-%3E%3D24.9%20%3C25-339933?style=flat-square&labelColor=2B3245)](#compatibilidade)
+[![Node](https://img.shields.io/badge/node-%3E%3D24.9.0%20%3C25-339933?style=flat-square&labelColor=2B3245)](#compatibilidade)
 
 [![Stars](https://img.shields.io/github/stars/PerryLink/dsh-freight-audit?style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-freight-audit/stargazers)
 [![npm downloads](https://img.shields.io/npm/dm/dsh-freight-audit?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-freight-audit)
@@ -100,7 +100,7 @@ Todos os plugins da PerryLink estão na loja embutida do DSH Desktop: **Market �
 
 ## Capacidades principais
 
-- **Tarifas versionadas** — `freight_ratecard` com `set` guarda uma tarifa e `list` lê todas; duas versões da mesma transportadora com janelas de vigência sobrepostas são rejeitadas em voz alta (`E_FREIGHT_RATE_OVERLAP`), e um `effective_to` ausente significa que a versão fica aberta.
+- **Tarifas versionadas** — `freight_ratecard` com `set` guarda uma tarifa e `list` lê todas; duas versões da mesma transportadora com janelas de vigência sobrepostas são rejeitadas em voz alta (`E_FREIGHT_RATE_OVERLAP`), e um `effective_to` ausente significa que a versão fica aberta; redefinir o mesmo `carrier+version` é rejeitado (`E_FREIGHT_RATE_DUPLICATE`) a menos que `replace: true` seja passado.
 - **Auditoria e variação por embarque** — `freight_audit` analisa o CSV de faturas, calcula o custo esperado e a variação por embarque (em centavos), grava o resultado por embarque no domínio de armazenamento local e devolve a lista de embarques atípicos.
 - **Resumo de recuperação** — `freight_recovery_summary` agrega cobrança a mais, cobrança a menos e líquido para uma transportadora/versão; somente leitura, nunca sobrescreve faturas gravadas.
 - **Exportação de disputa** — `freight_dispute` seleciona apenas variações diferentes de zero e exporta um CSV de revisão de disputa; campos de texto são neutralizados contra injeção de fórmulas, o caminho passa pela guarda safe-path e nada é enviado à transportadora.
@@ -202,7 +202,7 @@ O local de armazenamento pode ser sobrescrito pela variável de ambiente `DSH_FR
 
 `freight_accessorial_check` entende 12 tipos de adicional: `fuel`, `detention`, `liftgate`, `residential`, `inside_delivery`, `appointment`, `oversize`, `hazmat`, `waiting_time`, `reweigh`, `redelivery`, `storage`.
 
-Os erros seguem um formato único — mensagem simples, código `E_XXX` e próximo passo. Os códigos incluem: `E_FREIGHT_CSV_INVALID`, `E_FREIGHT_RATE_MISSING`, `E_FREIGHT_RATE_OVERLAP`, `E_FREIGHT_EXPORT_FAILED`, `E_FREIGHT_PATH_INVALID`, `E_FREIGHT_PATH_NOT_ALLOWED`. As ferramentas de validação e adicionais também devolvem `E_FREIGHT_RATE_INVALID` e códigos de problema `E_FREIGHT_ACCESSORIAL_*`. Sintoma/causa/ação por código: [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
+Os erros seguem um formato único — mensagem simples, código `E_XXX` e próximo passo. Os códigos incluem: `E_FREIGHT_CSV_INVALID`, `E_FREIGHT_RATE_MISSING`, `E_FREIGHT_RATE_OVERLAP`, `E_FREIGHT_RATE_DUPLICATE`, `E_FREIGHT_EXPORT_FAILED`, `E_FREIGHT_PATH_INVALID`, `E_FREIGHT_PATH_NOT_ALLOWED`. As ferramentas de validação e adicionais também devolvem `E_FREIGHT_RATE_INVALID` e códigos de problema `E_FREIGHT_ACCESSORIAL_*`. Sintoma/causa/ação por código: [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
 
 </details>
 
@@ -218,7 +218,7 @@ Tarifas e resultados por embarque são gravados apenas no domínio de armazename
 <details>
 <summary>Não instala, e agora?</summary>
 
-Confirme DSH `>=0.2.1-rc.3 <0.4.0` e Node `>=24.9 <25`, e tente de novo com um `DSH_HOME` novo; os passos completos estão em [TROUBLESHOOTING.md](TROUBLESHOOTING.md), item 1.
+Confirme DSH `>=0.2.1-rc.3 <0.4.0 || >=0.2.3-0 <0.3.0-0` e Node `>=24.9.0 <25`, e tente de novo com um `DSH_HOME` novo; os passos completos estão em [TROUBLESHOOTING.md](TROUBLESHOOTING.md), item 1.
 
 </details>
 
@@ -274,7 +274,7 @@ Não. As ferramentas, a amostra e as exportações rodam na sua máquina; o cód
 
 | Superfície | Estado |
 |---|---|
-| Harness | DeepSeek Harness `>=0.2.1-rc.3 <0.4.0` (`engines.dsh` no `package.json`) |
+| Harness | DeepSeek Harness `>=0.2.1-rc.3 <0.4.0 \|\| >=0.2.3-0 <0.3.0-0` (`engines.dsh` no `package.json`) |
 | Node | `>=24.9.0 <25` (`.nvmrc`: 24) |
 | Plataformas | Onde o DSH rodar; apenas arquivos locais |
 | Dados | Sem rede, sem chamada a modelo, sem upload |
@@ -302,7 +302,7 @@ Cada checker é um pacote independente com seu próprio pacote de regras e vers�
 ## Desenvolvimento
 
 ```sh
-pnpm install --frozen-lockfile                            # node >=24.9 <25
+pnpm install --frozen-lockfile                            # node >=24.9.0 <25
 pnpm build && pnpm lint && pnpm typecheck && pnpm test    # build tsc + lint + 29 casos node --test
 pnpm gate:sku12                                           # porta de aceitação (ACCEPTANCE.csv)
 node scripts/acceptance.mjs                               # repetir a aceitação pública/sintética

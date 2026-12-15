@@ -45,3 +45,8 @@ test('the dispute tool escapes a formula reference taken from bill text', async 
     assert.ok(!/(^|\n)=/.test(csv), 'no CSV field may start with a raw =')
   } finally { await rm(dir, { recursive: true, force: true }) }
 })
+
+test('tab, CR and LF prefixes are neutralised as formulas too', () => {
+  assert.equal(csvTextField('\tcmd'), "'\tcmd")
+  assert.equal(csvTextField('\r\ncmd'), "\"'\r\ncmd\"")
+})

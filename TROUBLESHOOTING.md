@@ -21,6 +21,12 @@
 - **原因**：新旧版本都写到 12-31，或旧版本没填 `effective_to`（默认到 9999-12-31）。
 - **动作**：给旧版本补 `effective_to`（例如 `2026-12-31`），新版本从次日开始；再重设一次。
 
+## 3.1 同一版本重复设置（E_FREIGHT_RATE_DUPLICATE）
+
+- **症状**：`这个承运商已经存在同一版本的费率卡（E_FREIGHT_RATE_DUPLICATE）｜下一步：换一个新的 version，或显式传 replace=true 覆盖该版本`
+- **原因**：同一 `carrier+version` 已经存在；默认按不可变版本保护，不做静默覆盖。
+- **动作**：换一个 `version`；确需覆盖时显式传 `replace: true`，并确认不会破坏已有审计底稿。
+
 ## 4. 导出被拒（E_FREIGHT_PATH_INVALID / E_FREIGHT_PATH_NOT_ALLOWED）
 
 - **症状**：`导出文件名不合法（E_FREIGHT_PATH_INVALID）｜下一步：承运商和版本号只用字母、数字、点、下划线和连字符`
