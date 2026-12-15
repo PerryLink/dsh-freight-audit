@@ -267,6 +267,7 @@ No. Las herramientas, la muestra y las exportaciones se ejecutan en tu máquina;
 - **Alpha / parcial / no contabilizado / no GA.** Sin promesa de producción; no constituye una conclusión de auditoría, reclamación ni pago.
 - **Solo conciliación local, sin envío de reclamaciones.** No se conecta a portales de transportistas, no envía el archivo de disputa y no sustituye una reclamación formal ni un proceso legal.
 - **Restricciones de formato de entrada.** La cabecera de la factura debe coincidir literalmente (una columna ausente eleva `E_FREIGHT_CSV_INVALID`); los importes llevan como máximo dos decimales; el peso debe ser positivo; cada lote ≤5 MB.
+- **`replace: true` sobrescribe la tarjeta de tarifas en el mismo sitio.** La tarjeta anterior para el mismo `carrier+version` no se conserva como historial; sube la versión o guarda una copia si necesitas la tarjeta antigua.
 - **La fórmula de auditoría usa solo peso y combustible.** Esperado = (base + per_kg × peso) × (1 + fuel_pct/100); la tarifa de zona y los recargos son herramientas de solo lectura separadas y no se suman al importe esperado.
 - **Los límites exactos por herramienta** son la tabla de herramientas de arriba más `ACCEPTANCE.csv`.
 

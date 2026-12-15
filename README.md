@@ -265,6 +265,7 @@ node samples/quickstart/run.mjs --check  # 与金标比对，结尾 quickstart o
 - **alpha / partial / not counted / 非 GA。** 不作生产可用声明，不构成审计、索赔或付款结论。
 - **只做本地对账，不提交索赔。** 不连接承运商门户、不发送争议单、不替代正式索赔或法律程序。
 - **输入格式约束。** 账单表头必须逐字匹配（缺列报 `E_FREIGHT_CSV_INVALID`）；金额最多两位小数；重量必须为正数；建议单批 ≤5 MB。
+- **`replace: true` 为原地覆盖费率卡。** 同一 `carrier+version` 的旧费率卡不保留历史；需要旧版本时请先升版本或另存。
 - **审计公式只用重量与燃油。** 应计 = (base + per_kg × 重量) × (1 + fuel_pct/100)；zone 公布价与附加费是独立只读工具，不自动并入应计金额。
 - **每个工具的精确边界**见「核心能力」的工具表与 `ACCEPTANCE.csv`。
 

@@ -269,6 +269,7 @@ No. The tools, the sample, and the exports all run on your machine; the source c
 - **Alpha / partial / not counted / not GA.** No production-readiness claim; not an audit, claim, or payment conclusion.
 - **Local reconciliation only, no claim submission.** It connects to no carrier portal, sends no dispute file, and does not replace a formal claim or legal process.
 - **Input format constraints.** The bill header must match verbatim (a missing column raises `E_FREIGHT_CSV_INVALID`); amounts carry at most two decimals; weight must be positive; keep each batch ≤5 MB.
+- **`replace: true` overwrites the ratecard in place.** The previous ratecard for the same `carrier+version` is not retained as history; bump the version or keep a copy if you need the old ratecard.
 - **The audit formula uses weight and fuel only.** Expected = (base + per_kg × weight) × (1 + fuel_pct/100); the zone list rate and accessorials are separate read-only tools and are not folded into the expected amount.
 - **Per-tool boundaries** are exactly the tool table above plus `ACCEPTANCE.csv`.
 
