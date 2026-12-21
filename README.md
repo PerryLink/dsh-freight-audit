@@ -6,7 +6,7 @@
 
 # dsh-freight-audit
 
-当前版本 `0.2.12`。
+当前版本 `0.2.13`。
 
 **把承运商账单逐票对上费率卡，算出多收少收，并导出争议单和底稿。**
 
@@ -308,7 +308,7 @@ node scripts/acceptance.mjs                               # 重跑公开/合成�
 node samples/quickstart/run.mjs --check                   # 合成样例，应输出 quickstart ok
 ```
 
-当前版本 `0.2.12`（与 `package.json` 一致）。测试：`node --test test/*.test.mjs`（10 个测试文件、29 个用例；`pnpm test` 已内置构建步骤）。结构图与程序化 hero 横幅仍由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 生成（Python/Pillow 出 1440×576 hero 双语深浅 webp，手写 SVG 出 1100×660 结构图深浅双版，五语共用；可重复执行：`python scripts/gen-readme-assets.py`）；**README 的 hero 已换成真实截图** `docs/assets/dsh-freight-audit-tool-card-2026-12-13.png`——由 `00-live/fleet-2026-12-13/assets/toolview-capture/` 的管线在隔离 `DSH_HOME` 中构造真实工具输出会话，再由 DSH v0.3.0-rc.1 Web UI 渲染并 Playwright 截图（2026-12-13）。程序生成的旧 hero 横幅与旧流程图保留在 `docs/assets/` 供外链使用。
+当前版本 `0.2.13`（与 `package.json` 一致）。测试：`node --test test/*.test.mjs`（10 个测试文件、29 个用例；`pnpm test` 已内置构建步骤）。结构图与程序化 hero 横幅仍由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 生成（Python/Pillow 出 1440×576 hero 双语深浅 webp，手写 SVG 出 1100×660 结构图深浅双版，五语共用；可重复执行：`python scripts/gen-readme-assets.py`）；**README 的 hero 已换成真实截图** `docs/assets/dsh-freight-audit-tool-card-2026-12-13.png`——由 `00-live/fleet-2026-12-13/assets/toolview-capture/` 的管线在隔离 `DSH_HOME` 中构造真实工具输出会话，再由 DSH v0.3.0-rc.1 Web UI 渲染并 Playwright 截图（2026-12-13）。程序生成的旧 hero 横幅与旧流程图保留在 `docs/assets/` 供外链使用。
 
 Topics：`deepseek-harness`, `dsh`, `dsh-plugin`, `freight`, `audit`, `logistics`, `perrylink`, `ratecard`
 

@@ -6,7 +6,7 @@
 
 # dsh-freight-audit
 
-Versión actual `0.2.12`.
+Versión actual `0.2.13`.
 
 **Concilia las facturas de los transportistas línea a línea contra tu tarifa: mira qué se cobró de más y de menos, y exporta el archivo de disputa con la hoja de trabajo.**
 
@@ -310,7 +310,7 @@ node scripts/acceptance.mjs                               # repetir la aceptaci�
 node samples/quickstart/run.mjs --check                   # muestra sintética; debe imprimir quickstart ok
 ```
 
-Versión actual `0.2.12` (coincide con `package.json`). Pruebas: `node --test test/*.test.mjs` (10 archivos de prueba, 29 casos; `pnpm test` compila primero). El diagrama de estructura y los banners hero programáticos se siguen generando con [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Python/Pillow para el hero bilingüe 1440×576 claro/oscuro y SVG escrito a mano para el par de estructura 1100×660 claro/oscuro compartido por los cinco idiomas; se pueden repetir: `python scripts/gen-readme-assets.py`); el **hero del README es ahora una captura real**, `docs/assets/dsh-freight-audit-tool-card-2026-12-13.png`, tomada con Playwright después de que la interfaz web de DSH v0.3.0-rc.1 renderizara una sesión fixture con la salida real de la herramienta creada por la tubería de `00-live/fleet-2026-12-13/assets/toolview-capture/` en un `DSH_HOME` aislado (2026-12-13). Los banners hero antiguos generados y el diagrama de flujo permanecen en `docs/assets/` para enlaces externos.
+Versión actual `0.2.13` (coincide con `package.json`). Pruebas: `node --test test/*.test.mjs` (10 archivos de prueba, 29 casos; `pnpm test` compila primero). El diagrama de estructura y los banners hero programáticos se siguen generando con [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Python/Pillow para el hero bilingüe 1440×576 claro/oscuro y SVG escrito a mano para el par de estructura 1100×660 claro/oscuro compartido por los cinco idiomas; se pueden repetir: `python scripts/gen-readme-assets.py`); el **hero del README es ahora una captura real**, `docs/assets/dsh-freight-audit-tool-card-2026-12-13.png`, tomada con Playwright después de que la interfaz web de DSH v0.3.0-rc.1 renderizara una sesión fixture con la salida real de la herramienta creada por la tubería de `00-live/fleet-2026-12-13/assets/toolview-capture/` en un `DSH_HOME` aislado (2026-12-13). Los banners hero antiguos generados y el diagrama de flujo permanecen en `docs/assets/` para enlaces externos.
 
 Topics: `deepseek-harness`, `dsh`, `dsh-plugin`, `freight`, `audit`, `logistics`, `perrylink`, `ratecard`
 
