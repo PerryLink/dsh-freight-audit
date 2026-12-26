@@ -20,6 +20,13 @@ Offline freight ratecard versioning, carrier bill auditing, recovery summarizati
 dsh plugin --profile <profile> add dsh-freight-audit
 ```
 
+### Try this first after install
+
+> 我有一车承运商账单，帮我按费率卡逐票核对，把多收少收的差额和要追回的金额算出来。
+
+*(Bundled sample: `samples/quickstart/input/bills.csv`)*
+
+
 2. Run the bundled synthetic quickstart check (expects `quickstart ok`):
 
 ```bash
@@ -27,6 +34,8 @@ node samples/quickstart/run.mjs --check
 ```
 
 3. Register a ratecard with `freight_ratecard`, audit carrier bills with `freight_audit`, then generate rollups and exports using `freight_recovery_summary`, `freight_dispute`, and `freight_export`.
+
+**First-run chat prompt:** *"Load the bundled ratecard with `freight_ratecard`, audit the sample freight bills with `freight_audit`, and summarize overcharges with `freight_recovery_summary`."*
 
 ![dsh-freight-audit quickstart output](docs/assets/quickstart.png)
 

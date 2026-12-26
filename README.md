@@ -20,6 +20,13 @@
 dsh plugin --profile <profile> add dsh-freight-audit
 ```
 
+### 装完后第一句试试
+
+> 我有一车承运商账单，帮我按费率卡逐票核对，把多收少收的差额和要追回的金额算出来。
+
+*(自带样例路径：`samples/quickstart/input/bills.csv`，零准备直接可测)*
+
+
 2. 运行随包合成样例自检（预期末尾输出 `quickstart ok`）：
 
 ```bash
@@ -27,6 +34,8 @@ node samples/quickstart/run.mjs --check
 ```
 
 3. 在会话中先用 `freight_ratecard` 注册承运商费率卡，再用 `freight_audit` 核对账单 CSV，随后调用 `freight_recovery_summary`、`freight_dispute` 与 `freight_export` 生成追回汇总、争议单与审计底稿。
+
+**首跑对话示例**：*「用随包费率卡与运费账单样例依次运行 `freight_ratecard`、`freight_audit` 和 `freight_recovery_summary`，列出多收金额与争议票据。」*
 
 ![dsh-freight-audit 快速上手输出](docs/assets/quickstart.png)
 
